@@ -1,0 +1,30 @@
+{
+  "name": "ai-content-platform-server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node src/index.js",
+    "test": "node --test",
+    "start": "cross-env NODE_ENV=production node src/index.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.670.0",
+    "@aws-sdk/lib-storage": "^3.670.0",
+    "@aws-sdk/s3-request-presigner": "^3.1200.0",
+    "@google/generative-ai": "^0.21.0",
+    "@upstash/redis": "^1.31.6",
+    "cors": "^2.8.5",
+    "cross-env": "^10.1.0",
+    "docx": "9.5.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.7.6",
+    "mongoose": "^8.5.3",
+    "morgan": "^1.10.0",
+    "nanoid": "^5.0.7",
+    "pdfkit": "^0.22.0",
+    "qrcode": "^1.5.4",
+    "zod": "^3.23.8"
+  }
+}

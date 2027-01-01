@@ -1,0 +1,27 @@
+.admin-layout { display: grid; grid-template-columns: minmax(310px, .8fr) minmax(420px, 1.2fr); align-items: start; gap: 15px; margin-top: 15px; }
+.admin-review-column { display: grid; gap: 14px; }
+.admin-panel { overflow: hidden; padding: 15px; }
+.admin-panel .section-heading { margin: 0 0 12px; }
+.admin-panel .section-heading h2 { font-size: 13px; }
+.admin-panel .section-heading p { max-width: 260px; line-height: 1.5; }
+.admin-panel .section-heading select { width: 120px; }
+.admin-request { padding: 12px 0; border-top: 1px solid #2b2c34; }
+.admin-request-head { display: flex; justify-content: space-between; gap: 10px; }
+.admin-request strong { font-size: 10px; }
+.admin-request p, .admin-request small { display: block; margin: 5px 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
+.admin-request-actions { display: flex; gap: 7px; margin-top: 8px; }
+.admin-qr-preview { display: flex; min-height: 20px; align-items: center; gap: 12px; color: var(--muted); font-size: 10px; }
+.admin-qr-preview img { width: 92px; height: 92px; object-fit: contain; border-radius: 5px; background: white; }
+.admin-users-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 9px; }
+.admin-users-table th, .admin-users-table td { padding: 8px 5px; border-bottom: 1px solid #2b2c34; text-align: left; }
+.admin-users-table th { color: #999aa5; font-weight: 600; }
+
+@media (max-width: 1120px) {
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-review-column { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 760px) {
+  .admin-review-column { grid-template-columns: 1fr; }
+  .admin-users-table { font-size: 8px; }
+}

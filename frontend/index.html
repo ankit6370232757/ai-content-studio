@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101116">
+    <title>Canvas — AI Content Studio</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/admin/admin.css">
+  </head>
+  <body>
+    <section id="auth-view" class="auth-screen">
+      <div class="auth-brand"><span class="brand-mark">C</span> Canvas</div>
+      <div class="auth-card">
+        <p class="eyebrow">YOUR CREATIVE WORKSPACE</p>
+        <h1 id="auth-title">Welcome back</h1>
+        <p class="muted" id="auth-description">Sign in to continue to your content studio.</p>
+        <form id="auth-form" class="stack">
+          <label id="auth-name-wrap" class="hidden">Your name
+            <input name="name" autocomplete="name" minlength="2" maxlength="80">
+          </label>
+          <label>Email address
+            <input name="email" type="email" autocomplete="email" required maxlength="254">
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128">
+          </label>
+          <button class="button primary wide" id="auth-submit" type="submit">Sign in</button>
+          <p class="form-error" id="auth-error" role="alert"></p>
+        </form>
+        <p class="auth-switch"><span id="auth-switch-copy">New to Canvas?</span>
+          <button type="button" class="text-button" id="auth-switch">Create an account</button>
+        </p>
+      </div>
+      <p class="auth-footnote">A focused space for thoughtful, on-brand content.</p>
+    </section>
+
+    <div id="app-shell" class="app-shell hidden">
+      <aside class="sidebar">
+        <a class="brand" href="#" data-view-link="dashboard"><span class="brand-mark">C</span><span>canvas<span class="brand-sub">CONTENT STUDIO</span></span></a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-item" data-view="create"><span class="nav-icon">✳</span>Create content</button>
+          <button class="nav-item" data-view="library"><span class="nav-icon">▤</span>Content library</button>
+          <button class="nav-item" data-view="campaigns"><span class="nav-icon">▦</span>Marketing calendar</button>
+        </nav>
+        <p class="nav-label nav-label-spaced">YOUR BRAND</p>
+        <nav class="main-nav" aria-label="Brand navigation">
+          <button class="nav-item" data-view="templates"><span class="nav-icon">▧</span>Templates</button>
+          <button class="nav-item" data-view="brands"><span class="nav-icon">◈</span>Brand voice</button>
+          <button class="nav-item" data-view="billing"><span class="nav-icon">◇</span>Plans & usage</button>
+          <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+        </nav>
+        <p class="nav-label nav-label-spaced admin-nav hidden">ADMIN</p>
+        <nav class="main-nav admin-nav hidden" aria-label="Admin navigation">
+          <button class="nav-item" data-view="admin"><span class="nav-icon">▣</span>Admin dashboard</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-tip"><span class="tip-icon">✦</span><strong>Make it yours</strong><span>Add a brand voice to keep every draft consistent.</span><button data-view="brands">Set up brand voice <span>→</span></button></div>
+          <div class="sidebar-user"><span class="avatar" id="sidebar-avatar">C</span><span class="user-summary"><strong id="sidebar-name">Loading...</strong><small id="sidebar-email"></small></span><button class="icon-button" id="logout-button" title="Sign out" aria-label="Sign out">↗</button></div>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong id="current-section">Overview</strong></div>
+          <div class="topbar-right"><span class="api-state"><i></i><span id="status">Checking services</span></span><button class="button primary small" data-view="create">＋ New content</button></div>
+        </header>
+
+        <main class="content-area">
+          <section class="view active" id="view-dashboard">
+            <div class="page-heading heading-row">
+              <div><p class="eyebrow">YOUR CREATIVE WORKSPACE</p><h1 id="welcome-title">Good to see you</h1><p class="muted">A clear view of your content work, all in one place.</p></div>
+              <button class="button primary" data-view="create">✳ &nbsp; Create something</button>
+            </div>
+            <div class="stat-grid">
+              <article class="stat-card"><div class="stat-label">Total created <span class="stat-glyph lilac">✳</span></div><strong id="stat-total">—</strong><small>All your saved content</small></article>
+              <article class="stat-card"><div class="stat-label">Created this month <span class="stat-glyph mint">↗</span></div><strong id="stat-month">—</strong><small>Fresh ideas, in motion</small></article>
+              <article class="stat-card"><div class="stat-label">Your templates <span class="stat-glyph amber">▧</span></div><strong id="stat-templates">—</strong><small>Ready-to-use starting points</small></article>
+              <article class="stat-card"><div class="stat-label">Brand voices <span class="stat-glyph blue">◈</span></div><strong id="stat-brands">—</strong><small>Keep your content consistent</small></article>
+            </div>
+            <div class="section-heading"><div><h2>Recent content</h2><p class="muted">Pick up where you left off.</p></div><button class="button quiet" data-view="library">View library <span>→</span></button></div>
+            <div class="surface recent-surface" id="recent-content"><div class="empty-state">Your recent content will appear here after you create something.</div></div>
+            <div class="bottom-callout"><span class="callout-star">✦</span><div><strong>Start with your brand voice</strong><p>Give your content a consistent personality in just a few minutes.</p></div><button class="button outline" data-view="brands">Set up brand voice <span>→</span></button></div>
+          </section>
+
+          <section class="view" id="view-create">
+            <div class="page-heading"><p class="eyebrow">THE CREATIVE STUDIO</p><h1>Create content</h1><p class="muted">Shape the brief. Choose your voice. Make something that connects.</p></div>
+            <div class="studio-grid">
+              <form id="generator" class="surface generator-form">
+                <div class="panel-heading"><span class="step-number">01</span><div><h2>Content brief</h2><p>Give your idea a little direction.</p></div></div>
+                <div class="field-grid two">
+                  <label>Content type<select name="type"><option value="blog">Blog post</option><option value="caption">Social caption</option><option value="ad">Advertisement</option><option value="email">Email</option></select></label>
+                  <label>Platform<select name="platform"><option value="">Choose a platform</option><option>Instagram</option><option>LinkedIn</option><option>X</option><option>Facebook</option><option>TikTok</option><option>Website</option><option>Email</option></select></label>
+                </div>
+                <label>Start with a template<select name="templateId" id="template-select"><option value="">Start from scratch</option></select></label>
+                <label>Your brief<textarea name="prompt" minlength="5" maxlength="4000" required placeholder="What are you creating? Share the product, idea, or message you want to bring to life."></textarea></label>
+                <div class="field-grid two">
+                  <label>Who is it for?<input name="audience" maxlength="500" placeholder="e.g. First-time founders"></label>
+                  <label>What should it do?<input name="goal" maxlength="500" placeholder="e.g. Drive sign-ups"></label>
+                </div>
+                <div class="field-grid two">
+                  <label>Keywords <span class="label-hint">Separate with commas</span><input name="keywords" maxlength="800" placeholder="e.g. simple, sustainable, smart"></label>
+                  <label>Call to action<input name="cta" maxlength="300" placeholder="e.g. Explore the collection"></label>
+                </div>
+                <div class="form-divider"></div>
+                <div class="field-grid three">
+                  <label>Tone<select name="tone"><option value="friendly">Friendly</option><option value="formal">Formal</option><option value="bold">Bold</option></select></label>
+                  <label>Sentiment<select name="sentiment"><option value="positive">Positive</option><option value="neutral">Neutral</option><option value="negative">Negative</option></select></label>
+                  <label>Length<select name="length"><option value="short">Short</option><option value="medium" selected>Medium</option><option value="long">Long</option></select></label>
+                </div>
+                <div class="field-grid two">
+                  <label>Brand voice<select name="brandProfileId" id="brand-select"><option value="">No brand profile</option></select></label>
+                  <label>Variations<select name="variations"><option value="1">1 variation</option><option value="2">2 variations</option><option value="3">3 variations</option></select></label>
+                </div>
+                <p class="form-error" id="generate-error" role="alert"></p>
+                <button class="button primary wide generate-button" id="generate" type="submit"><span>✳</span> Generate content</button>
+                <p class="helper-text">Your generated drafts are saved automatically in your library.</p>
+              </form>
+
+              <section class="surface output-panel" aria-live="polite">
+                <div class="output-top"><div><p class="eyebrow">YOUR DRAFT</p><h2>Make it yours</h2></div><span class="draft-state" id="draft-state">READY</span></div>
+                <div id="output-placeholder" class="output-placeholder"><span class="placeholder-icon">✳</span><strong>Your next great idea starts here.</strong><p>Fill in a brief and generate your first draft. You can edit, copy, or download it when it’s ready.</p></div>
+                <div id="output-workspace" class="hidden">
+                  <div class="variation-tabs" id="variation-tabs"></div>
+                  <label class="sr-only" for="output">Edit your generated content</label>
+                  <textarea id="output" class="output-editor" maxlength="20000" placeholder="Your draft will appear here..."></textarea>
+                  <div class="output-meta"><span id="word-count">0 words</span><span id="save-state">Saved to your library</span></div>
+                  <div class="output-actions"><button class="button outline" id="copy" type="button">Copy</button><button class="button outline" id="download" type="button">Download .txt</button><button class="button primary" id="save-output" type="button">Save edits</button></div>
+                  <div class="output-actions export-actions"><button class="button quiet" id="export-pdf" type="button">Export PDF</button><button class="button quiet" id="export-docx" type="button">Export DOCX</button></div>
+                </div>
+                <div class="output-footer"><span>✦ &nbsp; A starting point, shaped by your direction.</span><button class="text-button" data-view="library">Open library →</button></div>
+              </section>
+            </div>
+              <section class="surface tool-suite">
+                <div class="tool-suite-heading"><div><p class="eyebrow">REFINE & PUBLISH</p><h2>Creative tools</h2><p class="muted">Polish your draft before it goes out into the world.</p></div></div>
+                <div class="tool-tabs" role="tablist">
+                  <button class="tool-tab active" data-tool="assistant" role="tab">Writing assistant</button>
+                  <button class="tool-tab" data-tool="seo" role="tab">SEO analyzer</button>
+                  <button class="tool-tab" data-tool="preview" role="tab">Social preview</button>
+                </div>
+                <section class="tool-view active" id="tool-assistant">
+                  <div class="assistant-controls">
+                    <div><h3>Make your words work harder</h3><p class="muted">Select a portion of your draft to edit just that text, or leave it unselected to edit the full draft.</p></div>
+                    <label>Translate to<select id="assistant-language"><option value="Spanish">Spanish</option><option value="French">French</option><option value="Hindi">Hindi</option><option value="German">German</option><option value="Japanese">Japanese</option><option value="Portuguese">Portuguese</option></select></label>
+                  </div>
+                  <div class="assistant-actions">
+                    <button class="button outline" data-assistant-action="improve">Improve</button>
+                    <button class="button outline" data-assistant-action="expand">Expand</button>
+                    <button class="button outline" data-assistant-action="shorten">Shorten</button>
+                    <button class="button outline" data-assistant-action="rewrite">Rewrite in selected tone</button>
+                    <button class="button outline" data-assistant-action="translate">Translate</button>
+                  </div>
+                  <p class="form-error" id="assistant-error" role="alert"></p>
+                  <p class="helper-text" id="assistant-status">AI edits count toward your monthly generation allowance.</p>
+                </section>
+                <section class="tool-view" id="tool-seo">
+                  <div class="seo-controls"><div><h3>On-page SEO check</h3><p class="muted">A practical checklist based on your current draft. Suggestions are heuristic, not a ranking guarantee.</p></div><label>Target keyword<input id="seo-keyword" maxlength="100" placeholder="e.g. sustainable running shoes"></label><button class="button primary" id="analyze-seo">Analyze draft</button></div>
+                  <div class="field-grid two seo-meta-fields"><label>SEO title<input id="seo-title" maxlength="70" placeholder="Aim for a clear title under 60 characters"></label><label>Meta description<textarea id="seo-meta" maxlength="180" placeholder="Summarize the page in about 120–160 characters"></textarea></label></div>
+                  <div id="seo-results" class="seo-results"><p class="muted">Generate or open a draft, add a target keyword, and run the analysis.</p></div>
+                </section>
+                <section class="tool-view" id="tool-preview">
+                  <div class="preview-controls"><div><h3>Preview your post</h3><p class="muted">See a text-only mockup. Nothing is published to your social accounts.</p></div><label>Preview platform<select id="preview-platform"><option>Instagram</option><option>Facebook</option><option>LinkedIn</option><option>X</option></select></label></div>
+                  <article class="social-card" id="social-card"></article>
+                </section>
+              </section>
+          </section>
+
+          <section class="view" id="view-library">
+            <div class="page-heading"><p class="eyebrow">YOUR WORK, IN ONE PLACE</p><h1>Content library</h1><p class="muted">Find, revisit, and refine everything you’ve created.</p></div>
+            <div class="library-toolbar surface">
+              <label class="search-field"><span>⌕</span><input id="library-search" type="search" placeholder="Search your content..." aria-label="Search content"></label>
+              <label class="filter-label"><span class="sr-only">Filter by content type</span><select id="library-type"><option value="">All content</option><option value="blog">Blog posts</option><option value="caption">Captions</option><option value="ad">Advertisements</option><option value="email">Emails</option></select></label>
+            </div>
+            <div id="library-list" class="library-list"></div>
+            <div class="pagination"><span id="library-summary"></span><div><button class="button quiet" id="page-prev">← Previous</button><button class="button quiet" id="page-next">Next →</button></div></div>
+          </section>
+
+          <section class="view" id="view-campaigns">
+            <div class="page-heading"><p class="eyebrow">PLAN WITH PURPOSE</p><h1>Marketing calendar</h1><p class="muted">Turn a product and audience into a practical 30-day campaign plan.</p></div>
+            <div class="campaign-layout">
+              <form id="campaign-form" class="surface manager-form">
+                <div class="panel-heading"><span class="step-number">30</span><div><h2>Plan a campaign</h2><p>Choose your focus and channels.</p></div></div>
+                <label>Product or offer<input name="product" required minlength="2" maxlength="500" placeholder="What are you promoting?"></label>
+                <label>Target audience<input name="audience" required minlength="2" maxlength="500" placeholder="Who do you want to reach?"></label>
+                <label>Campaign goal<input name="goal" required minlength="2" maxlength="500" placeholder="e.g. Build awareness or drive sign-ups"></label>
+                <fieldset class="platform-picker"><legend>Channels (choose up to four)</legend><label><input type="checkbox" name="platforms" value="Instagram"> Instagram</label><label><input type="checkbox" name="platforms" value="LinkedIn"> LinkedIn</label><label><input type="checkbox" name="platforms" value="Facebook"> Facebook</label><label><input type="checkbox" name="platforms" value="X"> X</label><label><input type="checkbox" name="platforms" value="TikTok"> TikTok</label><label><input type="checkbox" name="platforms" value="Website"> Website</label><label><input type="checkbox" name="platforms" value="Email"> Email</label></fieldset>
+                <label>Start date<input type="date" name="startDate" required></label>
+                <p class="form-error" id="campaign-error" role="alert"></p>
+                <button class="button primary wide" id="campaign-submit" type="submit">✳ Generate 30-day plan</button>
+                <p class="helper-text">One calendar plan uses one generation from your monthly allowance.</p>
+              </form>
+              <section class="surface campaign-results">
+                <div class="campaign-results-head"><div><p class="eyebrow">YOUR CAMPAIGNS</p><h2>Content calendar</h2></div><select id="campaign-select" aria-label="Saved campaigns"><option value="">Choose a campaign</option></select></div>
+                <div id="campaign-calendar" class="campaign-calendar"><div class="empty-state">Your 30-day plan will appear here after you generate one.</div></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view" id="view-billing">
+            <div class="page-heading"><p class="eyebrow">YOUR PLAN, YOUR PACE</p><h1>Plans & usage</h1><p class="muted">See your monthly generation allowance and submit UPI payments for plan upgrades.</p></div>
+            <div id="usage-summary" class="surface usage-summary">Loading plan and usage…</div>
+            <div id="plan-cards" class="plan-grid"></div>
+            <section class="billing-payment-grid">
+              <div class="surface payment-panel"><p class="eyebrow">UPI PAYMENT</p><h2>Pay for a plan</h2><p class="muted">Scan the admin-configured QR code in your UPI app, then submit the transaction reference. An admin must verify the payment before your plan changes.</p>
+                <div id="upi-details" class="upi-details"><p>UPI payment has not been configured by the administrator.</p></div>
+                <form id="payment-form" class="stack">
+                  <label>Plan<select name="plan"><option value="pro">Pro</option><option value="business">Business</option></select></label>
+                  <label>UPI transaction reference / UTR<input name="upiReference" required minlength="8" maxlength="50" pattern="[A-Za-z0-9-]+" placeholder="Enter the UTR from your payment receipt"></label>
+                  <p class="form-error" id="payment-error" role="alert"></p>
+                  <button class="button primary" id="payment-submit" type="submit">Submit for admin review</button>
+                </form>
+              </div>
+              <div class="surface payment-history"><p class="eyebrow">PAYMENT ACTIVITY</p><h2>Billing history</h2><div id="billing-history"><div class="empty-state">No payment requests yet.</div></div></div>
+            </section>
+          </section>
+
+          <section class="view" id="view-admin">
+            <div class="page-heading"><p class="eyebrow">ADMINISTRATION</p><h1>Admin dashboard</h1><p class="muted">Manage plan settings, review UPI requests, and monitor workspace usage.</p></div>
+            <div class="stat-grid admin-stat-grid">
+              <article class="stat-card"><div class="stat-label">Accounts</div><strong id="admin-users">—</strong><small>Registered users</small></article>
+              <article class="stat-card"><div class="stat-label">Generated content</div><strong id="admin-content">—</strong><small>Across all accounts</small></article>
+              <article class="stat-card"><div class="stat-label">Active paid plans</div><strong id="admin-active">—</strong><small>Not expired</small></article>
+              <article class="stat-card"><div class="stat-label">Pending UPI reviews</div><strong id="admin-pending">—</strong><small>Awaiting verification</small></article>
+            </div>
+            <div class="admin-layout">
+              <form id="admin-settings-form" class="surface manager-form">
+                <div class="panel-heading"><span class="step-number">⚙</span><div><h2>UPI and plan settings</h2><p>QR is generated from this UPI ID and payee name.</p></div></div>
+                <label>UPI ID<input name="upiId" maxlength="120" placeholder="name@bank"></label>
+                <label>Payee name<input name="payeeName" maxlength="100" placeholder="Business or account holder name"></label>
+                <div class="field-grid two"><label>Free monthly generations<input name="freeMonthlyQuota" type="number" min="1" max="10000" required></label><label>Pro monthly generations<input name="proMonthlyQuota" type="number" min="1" max="50000" required></label></div>
+                <div class="field-grid two"><label>Business monthly generations<input name="businessMonthlyQuota" type="number" min="1" max="100000" required></label><label>Pro monthly price (₹)<input name="proMonthlyPrice" type="number" min="1" max="100000" required></label></div>
+                <label>Business monthly price (₹)<input name="businessMonthlyPrice" type="number" min="1" max="100000" required></label>
+                <div id="admin-qr-preview" class="admin-qr-preview"></div>
+                <p class="form-error" id="admin-settings-error" role="alert"></p>
+                <button class="button primary" type="submit">Save payment settings</button>
+              </form>
+              <div class="admin-review-column">
+                <section class="surface admin-panel"><div class="section-heading"><div><h2>Payment requests</h2><p class="muted">Verify each UTR against your bank or UPI app before approving.</p></div><select id="admin-billing-filter" aria-label="Payment request status"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="">All</option></select></div><div id="admin-billing-list"></div></section>
+                <section class="surface admin-panel"><div class="section-heading"><div><h2>Accounts</h2><p class="muted">Plan and generation usage by account.</p></div></div><label class="search-field"><span>⌕</span><input id="admin-user-search" type="search" placeholder="Search name or email"></label><div id="admin-user-list"></div></section>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-templates">
+            <div class="page-heading"><p class="eyebrow">A HEAD START, EVERY TIME</p><h1>Templates</h1><p class="muted">Save your favorite briefs and make repeat work feel effortless.</p></div>
+            <div class="manager-grid">
+              <form id="template-form" class="surface manager-form">
+                <input type="hidden" name="id">
+                <div class="panel-heading"><span class="step-number">✳</span><div><h2 id="template-form-title">Create a template</h2><p>Keep a useful brief close at hand.</p></div></div>
+                <label>Template name<input name="name" required minlength="2" maxlength="100" placeholder="e.g. Weekly product spotlight"></label>
+                <div class="field-grid two"><label>Content type<select name="type"><option value="blog">Blog post</option><option value="caption">Social caption</option><option value="ad">Advertisement</option><option value="email">Email</option></select></label><label>Platform<input name="platform" maxlength="80" placeholder="e.g. Instagram"></label></div>
+                <label>Starting brief<textarea name="prompt" required minlength="5" maxlength="4000" placeholder="Describe the kind of content this template helps create."></textarea></label>
+                <label>Default tone<select name="tone"><option value="friendly">Friendly</option><option value="formal">Formal</option><option value="bold">Bold</option></select></label>
+                <p class="form-error" id="template-error" role="alert"></p>
+                <div class="form-actions"><button class="button primary" type="submit" id="template-submit">Save template</button><button class="button quiet hidden" id="template-cancel" type="button">Cancel edit</button></div>
+              </form>
+              <div id="template-list" class="manager-list"></div>
+            </div>
+          </section>
+
+          <section class="view" id="view-brands">
+            <div class="page-heading"><p class="eyebrow">SOUND LIKE YOU, EVERY TIME</p><h1>Brand voice</h1><p class="muted">Give your drafts the personality and point of view your audience knows.</p></div>
+            <div class="manager-grid">
+              <form id="brand-form" class="surface manager-form">
+                <input type="hidden" name="id">
+                <div class="panel-heading"><span class="step-number">◈</span><div><h2 id="brand-form-title">Create a brand profile</h2><p>Capture the details that make your brand yours.</p></div></div>
+                <label>Profile name<input name="name" required minlength="2" maxlength="100" placeholder="e.g. Acme — approachable expert"></label>
+                <label>What does your brand do?<textarea name="description" maxlength="1000" placeholder="A short overview of your product or business."></textarea></label>
+                <label>Who do you speak to?<textarea name="audience" maxlength="500" placeholder="Describe your audience and what matters to them."></textarea></label>
+                <label>How should you sound?<textarea name="voice" maxlength="500" placeholder="e.g. Warm, direct, curious. Never stuffy."></textarea></label>
+                <label>Words to use <span class="label-hint">Separate with commas</span><input name="vocabulary" maxlength="800" placeholder="e.g. thoughtful, practical, bright"></label>
+                <p class="form-error" id="brand-error" role="alert"></p>
+                <div class="form-actions"><button class="button primary" type="submit" id="brand-submit">Save brand profile</button><button class="button quiet hidden" id="brand-cancel" type="button">Cancel edit</button></div>
+              </form>
+              <div id="brand-list" class="manager-list"></div>
+            </div>
+          </section>
+
+          <section class="view" id="view-settings">
+            <div class="page-heading"><p class="eyebrow">YOUR ACCOUNT</p><h1>Settings</h1><p class="muted">Manage your profile and session.</p></div>
+            <form id="profile-form" class="surface settings-card settings-profile"><div class="settings-avatar" id="settings-avatar">C</div><div class="profile-fields"><p class="eyebrow">YOUR PROFILE</p><label>Display name<input name="name" required minlength="2" maxlength="80"></label><p class="muted" id="settings-email">—</p><p class="form-error" id="profile-error" role="alert"></p><button class="button primary small" type="submit">Save profile</button></div></form>
+            <div class="surface settings-card settings-session"><div><h2>Sign out</h2><p class="muted">End your current session on this device.</p></div><button class="button outline" id="settings-logout">Sign out</button></div>
+            <p class="settings-note">Your content, templates, and brand profiles are private to your account.</p>
+          </section>
+        </main>
+      </div>
+    </div>
+    <div class="toast hidden" id="toast" role="status"></div>
+    <script src="/app.js"></script>
+    <script src="/admin/admin.js"></script>
+  </body>
+</html>
